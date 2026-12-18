@@ -1,1 +1,1 @@
-Jabroni voice changer app (Weeeeyouuuuu) for jabronigabaroni.com. Study guides moved to jabronigabaroni.info (footer link). Upload contents to repo/hosting root. Verify install prompt + mic on phone after deploy.
+Upload contents to repo root.
