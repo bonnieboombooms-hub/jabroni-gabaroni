@@ -1,4 +1,1 @@
-Jabroni study guides
-Domain: jabronigabaroni.info
-Artifact: jabroni-gabaroni
-Private repo. Deploy: firebase deploy --only hosting:jabronigabaroni-info
+Jabroni voice changer app (Weeeeyouuuuu) for jabronigabaroni.com. Study guides moved to jabronigabaroni.info (footer link). Upload contents to repo/hosting root. Verify install prompt + mic on phone after deploy.
