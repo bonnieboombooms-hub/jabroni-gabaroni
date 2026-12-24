@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Talk like a jabroni: live mic voice filters — deep, chipmunk, old radio, Christmas bells, Weeeeyouuuuu. Record a clip, download it, send it.">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Talk like a jabroni: live mic voice filters — deep, chipmunk, old radio, Christmas bells, Weeeeyouuuuu. Record a clip, download it, send it. Plus Translate: speak one language, hear it back in another.">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
 <meta name="theme-color" content="#0b1a13">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jabroni">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>Jabroni Voice Changer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,6 +137,45 @@
     background:var(--surface2);box-shadow:3px 3px 0 var(--line);font-size:.92rem}
   .dl:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
   #playBtn{flex:1 1 120px;background:var(--green);color:#fff}
+
+  /* Translate */
+  .translate{background:var(--booth);color:#e8f2e4;border:2px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:14px}
+  .translate h2{font-size:clamp(1.5rem,6.5vw,2.2rem);margin:0;color:#f0ead6}
+  .translate h2 .grn{color:#35b57c}
+  .translate .sub2{margin:2px 0 12px;font-size:.85rem;font-weight:700;color:#a9c4ae}
+  .tr-grid{display:flex;flex-direction:column;gap:12px}
+  .tr-langs{display:flex;gap:8px;align-items:flex-end}
+  .tr-langs label{flex:1 1 0;min-width:0;font-size:.72rem;font-weight:800;text-transform:uppercase;
+    letter-spacing:.06em;color:#a9c4ae;display:flex;flex-direction:column;gap:5px}
+  .tr-langs select{width:100%;font:inherit;font-weight:800;font-size:.95rem;color:#1c241e;
+    background:#f7f1de;border:2px solid #000;border-radius:12px;padding:10px 8px;min-height:46px}
+  #trSwap{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #000;background:var(--mustard);
+    color:#1c241e;font-size:1.15rem;font-weight:800;box-shadow:3px 3px 0 #000}
+  #trSwap:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+  #trSpeak{width:100%;background:var(--red);color:#fff;border:2px solid #000;border-radius:999px;
+    font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:1.2rem;
+    padding:13px 18px;box-shadow:4px 4px 0 #000;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+  #trSpeak:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+  #trSpeak.on{background:var(--green)}
+  .tr-status{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;
+    letter-spacing:.05em;text-transform:uppercase;color:#cfe8d8;min-height:1.2em}
+  .tr-status .dot{flex:none}
+  .tr-status .dot.busy{background:#f0b53a}
+  .tr-box{background:#12241a;border:2px solid #2c4636;border-radius:14px;padding:10px 12px;min-height:74px}
+  .tr-box .who{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#8fb598;margin:0 0 4px}
+  .tr-box .said{margin:0;font-size:1.08rem;font-weight:600;line-height:1.35;color:#f0ead6;overflow-wrap:break-word}
+  .tr-box .said.dim{color:#7d9684;font-weight:600}
+  .tr-box.out .said{color:#ffd97a}
+  .tr-type{display:flex;gap:8px}
+  .tr-type input{flex:1 1 0;min-width:0;font:inherit;font-weight:600;color:#1c241e;background:#f7f1de;
+    border:2px solid #000;border-radius:12px;padding:10px 12px;min-height:46px}
+  .tr-type button,.tr-replay{flex:none;border:2px solid #000;border-radius:12px;padding:10px 14px;font-weight:800;
+    background:var(--surface2);color:#1c241e;box-shadow:3px 3px 0 #000;font-size:.9rem}
+  .tr-type button:active,.tr-replay:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+  .tr-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .tr-note{font-size:.78rem;color:#8fb598;font-weight:600;margin:0;line-height:1.45}
+  .translate select:focus-visible,.translate input:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
   footer{font-size:.78rem;color:var(--muted);font-weight:600;text-align:center;margin-top:2px;line-height:1.6}
   footer a{color:var(--green);font-weight:800}
   .err{color:var(--red);font-weight:800;font-size:.85rem;margin:0;display:none}
@@ -161,6 +200,10 @@
     .fx .sub{font-size:.78rem}
     .weeeey{padding:18px 20px}
     .recbar{padding:18px 20px}
+    .translate{grid-column:1/-1;padding:20px 22px}
+    .tr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;align-items:start}
+    .tr-box{min-height:92px}
+    .tr-box .said{font-size:1.25rem}
   }
   @media (max-width:430px){
     .grid{gap:7px}.fx{padding:8px 4px}.fx .name{font-size:.78rem}.fx .sub{font-size:.62rem}
@@ -242,8 +285,49 @@
   </section>
   </div>
 
-  <footer>Your voice never leaves this device — filtering, recording and downloads all happen right here.<br>
-  Studying instead? The guides live at <a href="https://jabronigabaroni.info">jabronigabaroni.info</a>.</footer>
+  <section class="translate" aria-label="Translate">
+    <h2>Trans<span class="grn">late</span></h2>
+    <p class="sub2">Speak one language, hear it back in the other. One phrase at a time — interpreter rhythm.</p>
+    <div class="tr-grid">
+      <div class="col" style="gap:12px">
+        <div class="tr-langs">
+          <label>You speak
+            <select id="trFrom" aria-label="Language you speak"></select>
+          </label>
+          <button id="trSwap" aria-label="Swap languages" title="Swap — their turn to talk">⇄</button>
+          <label>Hear it in
+            <select id="trTo" aria-label="Language to hear it in"></select>
+          </label>
+        </div>
+        <button id="trSpeak" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>
+          <span id="trSpeakLabel">Speak</span>
+        </button>
+        <p class="tr-status" role="status"><span class="dot" id="trDot"></span><span id="trStatus">Pick two languages, tap Speak, say a phrase.</span></p>
+        <div class="tr-type">
+          <input id="trText" type="text" placeholder="…or type a phrase instead" autocomplete="off" enterkeyhint="go">
+          <button id="trTypeBtn">Translate</button>
+        </div>
+      </div>
+      <div class="col" style="gap:12px">
+        <div class="tr-box">
+          <p class="who" id="trHeardWho">You said</p>
+          <p class="said dim" id="trHeard">Nothing yet.</p>
+        </div>
+        <div class="tr-box out">
+          <p class="who" id="trOutWho">They hear</p>
+          <p class="said dim" id="trOut">The translation lands here, out loud.</p>
+        </div>
+        <div class="tr-row">
+          <button class="tr-replay" id="trReplay" disabled>▶ Say it again</button>
+          <p class="tr-note">Needs internet. Speech recognition works best in Chrome/Edge; typing works anywhere. After it speaks, it listens again — tap Stop when you're done. ⇄ hands the mic to the other person.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Voice filters, recording and downloads happen right on this device. Translate sends your phrase out to be translated, then speaks it back.<br>
+  Studying instead? The guides live at <a href="https://jabronigabaroni.info">jabronigabaroni.info</a>.<p class="copyright" id="copyrightNotice" style="margin:.6em 0 0;text-align:center;font-size:.8rem;opacity:.75">© 2026 Poppy Claws. All rights reserved.</p><script>(function(){var c=document.getElementById("copyrightNotice");if(c)c.textContent="© "+new Date().getFullYear()+" Poppy Claws. All rights reserved.";})();</script></footer>
 </main>
 
 <script>
@@ -803,10 +887,239 @@ var deployHost=/(^|\.)jabronigabaroni\.com$/.test(location.hostname)||
   /\.web\.app$/.test(location.hostname)||location.hostname==="localhost";
 if("serviceWorker" in navigator&&deployHost&&(location.protocol==="https:"||location.hostname==="localhost")){
   window.addEventListener("load",function(){
-    /* Root /sw.js + /manifest.webmanifest make Chrome offer install. */
-    navigator.serviceWorker.register("sw.js").catch(function(){/* no SW support - app still runs */});
+    /* /sw.js when deployed at the site root; assets/sw.js in the raw bundle
+       (needs a Service-Worker-Allowed: / header there to claim root scope). */
+    navigator.serviceWorker.register("sw.js").catch(function(){
+      return navigator.serviceWorker.register("assets/sw.js",{scope:"./"});
+    }).catch(function(){/* preview sandbox or no SW support — app still runs */});
   });
 }
+
+/* ---------- translate: hear it, translate it, say it back ---------- */
+var TR_LANGS=[
+ {c:"en",b:"en-US",n:"English"},{c:"es",b:"es-MX",n:"Spanish · Español"},
+ {c:"it",b:"it-IT",n:"Italian · Italiano"},{c:"fr",b:"fr-FR",n:"French · Français"},
+ {c:"de",b:"de-DE",n:"German · Deutsch"},{c:"pt",b:"pt-BR",n:"Portuguese · Português"},
+ {c:"nl",b:"nl-NL",n:"Dutch · Nederlands"},{c:"pl",b:"pl-PL",n:"Polish · Polski"},
+ {c:"ru",b:"ru-RU",n:"Russian · Русский"},{c:"uk",b:"uk-UA",n:"Ukrainian · Українська"},
+ {c:"ar",b:"ar-SA",n:"Arabic · العربية"},{c:"he",b:"he-IL",n:"Hebrew · עברית"},
+ {c:"fa",b:"fa-IR",n:"Persian · فارسی"},{c:"ur",b:"ur-PK",n:"Urdu · اردو"},
+ {c:"hi",b:"hi-IN",n:"Hindi · हिन्दी"},{c:"ja",b:"ja-JP",n:"Japanese · 日本語"},
+ {c:"ko",b:"ko-KR",n:"Korean · 한국어"},{c:"zh-CN",b:"zh-CN",n:"Chinese · 中文"},
+ {c:"tr",b:"tr-TR",n:"Turkish · Türkçe"},{c:"el",b:"el-GR",n:"Greek · Ελληνικά"},
+ {c:"sv",b:"sv-SE",n:"Swedish · Svenska"},{c:"vi",b:"vi-VN",n:"Vietnamese · Tiếng Việt"},
+ {c:"id",b:"id-ID",n:"Indonesian · Bahasa Indonesia"},{c:"th",b:"th-TH",n:"Thai · ไทย"},
+ {c:"tl",b:"fil-PH",n:"Tagalog"}
+];
+var trFrom=$("trFrom"),trTo=$("trTo"),trSpeakBtn=$("trSpeak"),trSpeakLabel=$("trSpeakLabel");
+var trDot=$("trDot"),trStatus=$("trStatus"),trHeard=$("trHeard"),trOut=$("trOut");
+var trHeardWho=$("trHeardWho"),trOutWho=$("trOutWho"),trText=$("trText"),trReplay=$("trReplay");
+TR_LANGS.forEach(function(l){
+  [trFrom,trTo].forEach(function(sel){
+    var o=document.createElement("option");o.value=l.c;o.textContent=l.n;sel.appendChild(o);
+  });
+});
+trFrom.value="en";trTo.value="es";
+function trLang(code){for(var i=0;i<TR_LANGS.length;i++)if(TR_LANGS[i].c===code)return TR_LANGS[i];return TR_LANGS[0]}
+function trUpdateWho(){
+  trHeardWho.textContent="You said · "+trLang(trFrom.value).n.split(" ·")[0];
+  trOutWho.textContent="They hear · "+trLang(trTo.value).n.split(" ·")[0];
+}
+trUpdateWho();
+
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var trOn=false,trRecog=null,trTimer=null,trSilent=0,trLastOut="",trBusy=false;
+if(!SR)trStatus.textContent="This browser can't listen — type a phrase below and hit Translate.";
+if(window.speechSynthesis){speechSynthesis.getVoices();
+  speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",function(){speechSynthesis.getVoices()});}
+
+function trSetStatus(msg,mode){
+  trStatus.textContent=msg;
+  trDot.className="dot"+(mode==="live"?" live":mode==="busy"?" busy":"");
+}
+function trSetHeard(text,dim){trHeard.textContent=text;trHeard.classList.toggle("dim",!!dim)}
+function trSetOut(text,dim){trOut.textContent=text;trOut.classList.toggle("dim",!!dim)}
+
+function trFetch(url){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var t=ctrl?setTimeout(function(){ctrl.abort()},9000):null;
+  return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+    if(t)clearTimeout(t);
+    if(!r.ok)throw new Error("http "+r.status);
+    return r.json();
+  },function(e){if(t)clearTimeout(t);throw e});
+}
+function trTranslate(text,src,tgt){
+  var q=encodeURIComponent(text.slice(0,480));
+  return trFetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl="+
+      encodeURIComponent(src)+"&tl="+encodeURIComponent(tgt)+"&dt=t&q="+q)
+    .then(function(d){
+      var out=(d&&d[0]||[]).map(function(s){return s&&s[0]||""}).join("").trim();
+      if(!out)throw new Error("empty");
+      return out;
+    })
+    .catch(function(){
+      return trFetch("https://api.mymemory.translated.net/get?q="+q+
+        "&langpair="+encodeURIComponent(src)+"|"+encodeURIComponent(tgt))
+      .then(function(d){
+        var out=d&&d.responseData&&d.responseData.translatedText||"";
+        if(String(d&&d.responseStatus)!=="200"||!out||/^MYMEMORY WARNING/i.test(out))
+          throw new Error("quota");
+        var ta=document.createElement("textarea");ta.innerHTML=out;
+        return ta.value.trim();
+      });
+    });
+}
+function trPickVoice(bcp){
+  if(!window.speechSynthesis)return null;
+  var vs=speechSynthesis.getVoices(),prefix=bcp.split("-")[0].toLowerCase(),best=null;
+  for(var i=0;i<vs.length;i++){
+    var vl=(vs[i].lang||"").replace("_","-").toLowerCase();
+    if(vl===bcp.toLowerCase())return vs[i];
+    if(!best&&vl.split("-")[0]===prefix)best=vs[i];
+  }
+  return best;
+}
+function trSay(text,bcp,done){
+  if(!window.speechSynthesis){if(done)done();return}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang=bcp;u.rate=0.98;
+  var v=trPickVoice(bcp);if(v)u.voice=v;
+  var finished=false;
+  function fin(){if(!finished){finished=true;if(done)done()}}
+  u.onend=fin;u.onerror=fin;
+  speechSynthesis.speak(u);
+  /* some browsers never fire onend — don't hang the interpreter on it */
+  setTimeout(fin,Math.max(4000,text.length*220));
+}
+function trHandlePhrase(text,autoResume){
+  var src=trFrom.value,tgt=trTo.value;
+  trSetHeard(text,false);trBusy=true;
+  trSetStatus("Translating…","busy");
+  trTranslate(text,src,tgt).then(function(out){
+    trLastOut=out;trSetOut(out,false);trReplay.disabled=false;
+    trSetStatus("Speaking "+trLang(tgt).n.split(" ·")[0]+"…","busy");
+    trSay(out,trLang(tgt).b,function(){
+      trBusy=false;
+      if(autoResume&&trOn)trScheduleListen(400);
+      else if(!trOn)trSetStatus("Done. Tap Speak for the next phrase, or ⇄ to hand it over.");
+    });
+  }).catch(function(){
+    trBusy=false;
+    trSetOut("Couldn't reach a translation service — check the connection and try that phrase again.",true);
+    trSetStatus("Translation didn't answer. Try that phrase again.");
+    if(autoResume&&trOn)trStopSession("Translation didn't answer. Tap Speak to try again.");
+  });
+}
+function trScheduleListen(ms){
+  clearTimeout(trTimer);
+  trTimer=setTimeout(function(){if(trOn&&!trBusy)trListen()},ms);
+}
+function trListen(){
+  if(!trOn||!SR)return;
+  var recog=new SR();trRecog=recog;
+  recog.lang=trLang(trFrom.value).b;
+  recog.interimResults=true;recog.continuous=false;recog.maxAlternatives=1;
+  var finalText="",errored=false;
+  trSetStatus("Listening in "+trLang(trFrom.value).n.split(" ·")[0]+"… say a phrase, then pause.","live");
+  recog.onresult=function(e){
+    trSilent=0;
+    var interim="";
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;
+      else interim+=e.results[i][0].transcript;
+    }
+    var shown=(finalText+" "+interim).trim();
+    if(shown)trSetHeard(shown,!finalText);
+  };
+  recog.onerror=function(e){
+    errored=true;
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+      trStopSession("Mic blocked for Translate. Allow microphone access, or type the phrase below.");
+    }else if(e.error==="no-speech"){
+      trSilent++;
+      if(trSilent>=3)trStopSession("Didn't hear anything — tap Speak when you're ready.");
+    }else if(e.error!=="aborted"){
+      trStopSession("Listening hiccupped ("+e.error+"). Tap Speak to try again, or type it below.");
+    }
+  };
+  recog.onend=function(){
+    if(trRecog===recog)trRecog=null;
+    if(!trOn)return;
+    var text=finalText.trim();
+    if(text){trHandlePhrase(text,true);return}
+    if(!errored)trSilent++;
+    if(trOn&&trSilent<3)trScheduleListen(350);
+    else if(trOn&&!errored)trStopSession("Didn't hear anything — tap Speak when you're ready.");
+  };
+  try{recog.start()}catch(e){trScheduleListen(500)}
+}
+function trStartSession(){
+  if(trFrom.value===trTo.value){
+    trSetStatus("Pick two different languages — then tap Speak.");return}
+  if(!SR){
+    trSetStatus("This browser can't listen — type a phrase below and hit Translate.");
+    trText.focus();return}
+  stopMic();stopDemo();stopFile();refreshUI();
+  /* unlock text-to-speech inside the tap, for browsers that insist on it */
+  if(window.speechSynthesis){
+    var warm=new SpeechSynthesisUtterance(" ");warm.volume=0;speechSynthesis.speak(warm);
+  }
+  trOn=true;trSilent=0;
+  trSpeakBtn.classList.add("on");trSpeakBtn.setAttribute("aria-pressed","true");
+  trSpeakLabel.textContent="Stop";
+  trListen();
+}
+function trStopSession(msg){
+  trOn=false;trBusy=false;clearTimeout(trTimer);
+  if(trRecog){try{trRecog.abort()}catch(e){}trRecog=null}
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  trSpeakBtn.classList.remove("on");trSpeakBtn.setAttribute("aria-pressed","false");
+  trSpeakLabel.textContent="Speak";
+  if(msg)trSetStatus(msg);
+}
+trSpeakBtn.addEventListener("click",function(){
+  if(trOn){trStopSession("Stopped. Tap Speak when you're ready again.");return}
+  trStartSession();
+});
+$("trSwap").addEventListener("click",function(){
+  var wasOn=trOn;
+  if(trOn)trStopSession();
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  var a=trFrom.value;trFrom.value=trTo.value;trTo.value=a;
+  if(trLastOut&&!trHeard.classList.contains("dim")){
+    var heard=trHeard.textContent;
+    trSetHeard(trLastOut,false);trSetOut(heard,false);trLastOut=heard;
+  }
+  trUpdateWho();
+  if(wasOn)trStartSession();
+  else trSetStatus("Swapped — now listening for "+trLang(trFrom.value).n.split(" ·")[0]+". Tap Speak.");
+});
+[trFrom,trTo].forEach(function(sel){
+  sel.addEventListener("change",function(){
+    trUpdateWho();
+    if(trOn){trStopSession();trStartSession()}
+  });
+});
+function trTyped(){
+  var text=trText.value.trim();
+  if(!text){trText.focus();return}
+  if(trFrom.value===trTo.value){
+    trSetStatus("Pick two different languages — then hit Translate.");return}
+  if(trOn)trStopSession();
+  trHandlePhrase(text,false);
+}
+$("trTypeBtn").addEventListener("click",trTyped);
+trText.addEventListener("keydown",function(e){if(e.key==="Enter")trTyped()});
+trReplay.addEventListener("click",function(){
+  if(!trLastOut)return;
+  if(trOn)trStopSession("Stopped. Tap Speak when you're ready again.");
+  trSetStatus("Speaking "+trLang(trTo.value).n.split(" ·")[0]+"…","busy");
+  trSay(trLastOut,trLang(trTo.value).b,function(){
+    trSetStatus("Done. Tap Speak for the next phrase, or ⇄ to hand it over.");
+  });
+});
 })();
 </script>
 </body>
