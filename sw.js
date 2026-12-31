@@ -1,13 +1,15 @@
-/* Jabroni Voice Changer service worker - root /sw.js, offline app shell. */
+/* Jabroni Voice Changer service worker — offline app shell. */
 var CACHE = "jabroni-voice-v2";
 var SHELL = [
   "",
   "index.html",
-  "manifest.webmanifest",
-  "icon-192.png",
-  "icon-512.png",
-  "icon-maskable-512.png",
-  "apple-touch-icon.png"
+  "assets/manifest.webmanifest",
+  "assets/jabroni-favicon-32.png",
+  "assets/jabroni-icon-192.png",
+  "assets/jabroni-icon-512.png",
+  "assets/jabroni-icon-maskable-512.png",
+  "assets/jabroni-apple-touch-icon.png",
+  "assets/npc-icon.png"
 ];
 
 self.addEventListener("install", function (e) {
@@ -49,6 +51,12 @@ self.addEventListener("fetch", function (e) {
           .then(function (hit) { return hit || caches.match(self.registration.scope + "index.html"); });
       })
     );
+    return;
+  }
+
+  /* Manifest: network first, so a new app icon or name lands immediately. */
+  if (sameOrigin && /\.webmanifest$/.test(url.pathname)) {
+    e.respondWith(fetch(req).catch(function () { return caches.match(req); }));
     return;
   }
 

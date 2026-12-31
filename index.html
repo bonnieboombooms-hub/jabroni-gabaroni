@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Talk like a jabroni: live mic voice filters — deep, chipmunk, old radio, Christmas bells, Weeeeyouuuuu. Record a clip, download it, send it. Plus Translate: speak one language, hear it back in another.">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/jabroni-favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/jabroni-icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/jabroni-icon-512.png">
 <link rel="manifest" href="assets/manifest.webmanifest">
-<meta name="theme-color" content="#0b1a13">
+<meta name="theme-color" content="#043622">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jabroni">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/jabroni-apple-touch-icon.png">
 <title>Jabroni Voice Changer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -327,7 +329,9 @@
   </section>
 
   <footer>Voice filters, recording and downloads happen right on this device. Translate sends your phrase out to be translated, then speaks it back.<br>
-  Studying instead? The guides live at <a href="https://jabronigabaroni.info">jabronigabaroni.info</a>.<p class="copyright" id="copyrightNotice" style="margin:.6em 0 0;text-align:center;font-size:.8rem;opacity:.75">© 2026 Poppy Claws. All rights reserved.</p><script>(function(){var c=document.getElementById("copyrightNotice");if(c)c.textContent="© "+new Date().getFullYear()+" Poppy Claws. All rights reserved.";})();</script></footer>
+  Studying instead? The guides live at <a href="https://jabronigabaroni.info">jabronigabaroni.info</a>.<br>
+  © 2026 Poppy Claws. All rights reserved.
+  <a href="https://nopuedesconmigo.info" aria-label="NPC at nopuedesconmigo.info"><img src="assets/npc-icon.png" alt="NPC icon" width="26" height="26" style="vertical-align:-8px;border-radius:50%"></a></footer>
 </main>
 
 <script>
@@ -883,15 +887,13 @@ installBtn.addEventListener("click",function(){
     installNote.textContent="Look for the install icon in your browser's address bar, or open the browser menu and choose “Install Jabroni Voice Changer.”";
   installNote.classList.add("show");
 });
-var deployHost=/(^|\.)jabronigabaroni\.com$/.test(location.hostname)||
+var appHost=/(^|\.)jabronigabaroni\.com$/.test(location.hostname)||
   /\.web\.app$/.test(location.hostname)||location.hostname==="localhost";
-if("serviceWorker" in navigator&&deployHost&&(location.protocol==="https:"||location.hostname==="localhost")){
+if("serviceWorker" in navigator&&appHost&&(location.protocol==="https:"||location.hostname==="localhost")){
   window.addEventListener("load",function(){
-    /* /sw.js when deployed at the site root; assets/sw.js in the raw bundle
-       (needs a Service-Worker-Allowed: / header there to claim root scope). */
     navigator.serviceWorker.register("sw.js").catch(function(){
       return navigator.serviceWorker.register("assets/sw.js",{scope:"./"});
-    }).catch(function(){/* preview sandbox or no SW support — app still runs */});
+    }).catch(function(){/* no SW support — app still runs */});
   });
 }
 
